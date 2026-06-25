@@ -1,59 +1,213 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# URL Shortener Application
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel 12 based URL Shortener application with Role Based Access Control.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Super Admin Login
+- Company (Client) Management
+- Team Member Management
+- URL Shortener
+- URL Hit Counter
+- Dashboard Statistics
+- Period Wise Filtering
+- CSV Download
+- Authentication & Authorization
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Installation
 
-## Learning Laravel
+### Clone Repository
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+```bash
+git clone <repository-url>
+cd url-shortner
+Install Dependencies
+composer install
+Environment Setup
+cp .env.example .env
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Update database credentials in .env
 
-## Laravel Sponsors
+Generate Application Key
+php artisan key:generate
+Run Migration
+php artisan migrate
+Run Seeder
+php artisan db:seed
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+or
 
-### Premium Partners
+php artisan migrate:fresh --seed
+Start Application
+php artisan serve
+Development Process
+1. Database Seeder
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Created User Seeder for Super Admin user.
 
-## Contributing
+Commands used:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+php artisan make:seeder UserSeeder
 
-## Code of Conduct
+Reference:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+https://laravel.com/docs/12.x/seeding
 
-## Security Vulnerabilities
+Implementation:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Updated UserFactory.
+Added Super Admin role data.
+Registered UserSeeder in DatabaseSeeder.
+Seeded initial Super Admin account.
+2. Common Layout
 
-## License
+Created a common layout file:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+resources/views/layouts/app.blade.php
+
+Purpose:
+
+Common Header
+Common Footer
+Bootstrap CSS & JS included once
+Reusable across all pages
+
+Bootstrap HTML structure generated using VS Code Emmet shortcut.
+
+3. Authentication
+
+Implemented:
+
+Login Form
+Login Validation
+Authentication
+Logout
+Session Handling
+
+Login UI reference:
+
+https://mdbootstrap.com/docs/standard/extended/login/
+
+4. Dashboard
+
+Created:
+
+Dashboard Controller
+Dashboard Route
+Dashboard View
+
+Dashboard displays:
+
+Generated Short URLs
+Companies
+Team Members
+Statistics
+5. CRUD Modules
+
+Implemented CRUD operations for:
+
+Clients (Companies)
+Create
+List
+View
+Team Members
+Create
+List
+Role Assignment
+Short URLs
+Generate Short URL
+List URLs
+Track URL Hits
+6. Form Validation
+
+Created dedicated Request classes for validation.
+
+Examples:
+
+php artisan make:request StoreClientRequest
+php artisan make:request StoreUserRequest
+php artisan make:request StoreShortUrlRequest
+
+Benefits:
+
+Clean Controllers
+Reusable Validation Logic
+7. Reusable Views
+
+Created reusable Blade partials:
+
+partials/
+
+Examples:
+
+Table Layouts
+Footer Components
+Filters
+
+This reduced duplicate code and improved maintainability.
+
+8. URL Hit Tracking
+
+Implemented URL redirection route:
+
+/s/{code}
+
+Process:
+
+Find Short URL by code
+Increment hit count
+Redirect to original URL
+9. Filtering
+
+Implemented period based filtering:
+
+Today
+This Week
+This Month
+All
+
+Used query parameters for filtering data on dashboard and listing pages.
+
+10. CSV Export
+
+Implemented CSV download functionality for generated Short URLs.
+
+Features:
+
+Filtered data export
+Dynamic file generation
+Downloadable CSV format
+Third Party References
+Laravel Documentation
+
+https://laravel.com/docs/12.x
+
+MDBootstrap Login UI
+
+https://mdbootstrap.com/docs/standard/extended/login/
+
+AI Assistance
+
+ChatGPT was used as a learning and debugging assistant during development.
+
+Used mainly for:
+
+CSV Download implementation
+Query Parameter Filtering
+Laravel Debugging
+Route and Authentication issues
+General Laravel guidance
+
+All functionality was implemented, tested, and understood before integration into the project.
+
+Tech Stack
+PHP 8.2
+Laravel 12
+MySQL
+Bootstrap 5
+Blade Templates
+Author
+
+Vijay Chauhan

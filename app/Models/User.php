@@ -7,6 +7,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Models\Client;
 
 class User extends Authenticatable
 {
@@ -22,6 +23,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'company_id',
     ];
 
     /**
@@ -45,5 +48,31 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * The company this user belongs to (null for SuperAdmin).
+     */
+    public function client()
+    {
+        return $this->belongsTo(Client::class, 'company_id');
+    }
+
+    /**
+     * Short URLs created by this user.
+     */
+    public function shortUrls()
+    {
+        return $this->hasMany(ShortUrl::class);
+    }
+
+    public function isSuperAdmin(){
+        return $this->role === 'super_admin';
+    }
+    public function isAdmin(){
+        return $this->role === 'admin';
+    }
+    public function isMember(){
+        $this->role === 'member';
     }
 }
