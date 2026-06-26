@@ -10,7 +10,8 @@
             <div class="card-body bg-white">
                 <form method="POST" action="{{ route('short-urls.store') }}" class="flex flex-col sm:flex-row gap-3">
                     @csrf
-                    <input type="url" name="long_url"  placeholder="https://example.com/very/long/path" value="" class="form-control mb-3">
+                    <input type="url" name="long_url"  placeholder="https://example.com/very/long/path" value="" class="form-control mb-3 @error('long_url') is-invalid @enderror ">
+                        @error('long_url') <small class="mb-2 invalid-feedback"> {{ $message }} </small> @enderror
                         <button type="submit" class="btn btn-primary">
                             Generate
                         </button>
